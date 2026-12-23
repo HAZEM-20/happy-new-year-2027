@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كل سنة وإحنا مع بعض — ألبوم السنة الجديدة</title>
+  <style>
+    :root {
+      --bg: #0c0f1a;
+      --surface: #151a2c;
+      --surface-2: #1d243d;
+      --text: #f4f6fb;
+      --muted: #aab3cc;
+      --gold: #f5c451;
+      --accent: #e63946;
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #1b2342 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 15% 20%, rgba(245,196,81,0.55), transparent),
+        radial-gradient(2px 2px at 80% 15%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(3px 3px at 65% 75%, rgba(245,196,81,0.35), transparent),
+        radial-gradient(2px 2px at 25% 85%, rgba(230,57,70,0.4), transparent);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 18px 64px;
+    }
+
+    header.hero {
+      text-align: center;
+      background: linear-gradient(145deg, rgba(245,196,81,0.12), rgba(21,26,44,0.92));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 196, 81, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    header.hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      color: var(--gold);
+    }
+
+    header.hero p {
+      margin: 6px 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .filter-chip {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: 0.2s ease;
+    }
+
+    .filter-chip.active,
+    .filter-chip:hover {
+      background: var(--gold);
+      color: #121520;
+      font-weight: 700;
+      border-color: var(--gold);
+    }
+
+    .friend-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .friend-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .friend-title {
+      margin: 0;
+      font-size: 1.5rem;
+      color: var(--gold);
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-self: start;
+    }
+
+    .card img,
+    .card video {
+      width: 100%;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
+      background: #090b12;
+      display: block;
+    }
+
+    .card img { cursor: zoom-in; }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-tag {
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .card-caption {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 13, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-box {
+      position: relative;
+      width: fit-content;
+      max-width: 92vw;
+      max-height: 92vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .lightbox-box img {
+      max-width: 100%;
+      max-height: 72vh;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .lightbox-caption {
+      margin: 12px 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="badge">✨ Happy New Year</div>
+      <h1>أهلاً يا أصحابي — كل سنة وإحنا مع بعض</h1>
+      <p>كل عام وأنتم بخير</p>
+      <p>شوية صور ومواقف تفكرنا ببعض</p>
+    </header>
+
+    <nav class="filters" id="filters" aria-label="تصفية الأصدقاء"></nav>
+    <section id="sections"></section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة">
+    <div class="lightbox-box">
+      <button class="close-btn" id="closeLightbox" type="button">إغلاق ✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+      <div class="lightbox-controls">
+        <button class="btn" id="prevImg" type="button">→ السابقة</button>
+        <button class="btn" id="nextImg" type="button">التالية ←</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FRIENDS = [
+      {
+        id: "f1",
+        tab: "الريفي",
+        heading: "الحج الريفي",
+        items: [
+          { type: "image", tag: "صورتنا", src: "m1.jpeg", caption: "الحج الريفي" },
+          { type: "image", tag: "تغفيلة السنة", src: "m2.jpg", caption: "انت لازم تتغفل صور جديده مش لاقي عندي" }
+        ]
+      },
+      {
+        id: "f2",
+        tab: "العلق",
+        heading: "العلق الكبير",
+        items: [
+          { type: "image", tag: "صورتنا", src: "s1.jpeg", caption: "اخوبا الدفعه " },
+          { type: "image", tag: "تغفيلة السنة", src: "s2.jpeg", caption: "بص ازعل وإنت ساكت وعيط في جنب" }
+        ]
+      },
+      {
+        id: "f3",
+        tab: "شرمط",
+        heading: "شرمط ",
+        items: [
+          { type: "image", tag: "صورتنا", src: "a1.jpeg", caption: " اخوبا يا عم " },
+          { type: "image", tag: "تغفيلة السنة", src: "a2.jpeg", caption: "بص إنت مفيش أكتر من تغفيلاتك عندي بس انت كنت مبسوط في دي او مستمتع   " }
+        ]
+      },
+      {
+        id: "f4",
+        tab: "بسطة",
+        heading: "الحج بسطة",
+        items: [
+          { type: "image", tag: "صورتنا", src: "p1.jpeg", caption: "الحج بسطة" },
+          { type: "image", tag: "فيديو السنة", src: "p2.jpeg", caption: "  الشيف احا  " }
+        ]
+      },
+      {
+        id: "f5",
+        tab: "برشامة",
+        heading: "عم برشامة",
+        items: [
+          { type: "image", tag: "صورتنا", src: "ma1.jpeg", caption: "عم برشامة" },
+          { type: "image", tag: "تغفيلة السنة", src: "ma2.jpeg", caption: "اقفل بوقك دا لامم العشاري" }
+        ]
+      },
+      {
+        id: "f6",
+        tab: "شهاب",
+        heading: "شهاب",
+        items: [
+          { type: "image", tag: "صورتنا", src: "sh1.jpeg", caption: "اخوبا الطوبل" },
+          { type: "image", tag: "تغفيلة السنة", src: "sh2.jpeg", caption: "أنا عارف إن إنت قلت لو حد شافهم هتفشخني بس عادي" }
+        ]
+      },
+      {
+        id: "f7",
+        tab: "ابني",
+        heading: "ابنيييي",
+        items: [
+          { type: "image", tag: "صورتنا", src: "i1.jpeg", caption: "ابنيييي" },
+          { type: "image", tag: "تغفيلة السنة", src: "i2.jpg", caption: "متزعلش يا ابني" }
+        ]
+      }
+    ];
+
+    const filtersEl = document.getElementById("filters");
+    const sectionsEl = document.getElementById("sections");
+
+    let activeFilter = "all";
+    let galleryImages = [];
+    let currentIdx = 0;
+
+    function renderFilters() {
+      const chips = [{ id: "all", label: "الكل" }, ...FRIENDS.map(f => ({ id: f.id, label: f.tab }))];
+      filtersEl.innerHTML = "";
+      chips.forEach(chip => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-chip" + (activeFilter === chip.id ? " active" : "");
+        btn.textContent = chip.label;
+        btn.addEventListener("click", () => {
+          activeFilter = chip.id;
+          renderFilters();
+          renderSections();
+        });
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function renderSections() {
+      galleryImages = [];
+      sectionsEl.innerHTML = "";
+
+      const list = activeFilter === "all" ? FRIENDS : FRIENDS.filter(f => f.id === activeFilter);
+
+      list.forEach(friend => {
+        const section = document.createElement("article");
+        section.className = "friend-section";
+
+        const header = document.createElement("div");
+        header.className = "friend-header";
+        header.innerHTML = `<h2 class="friend-title">${friend.heading}</h2>`;
+
+        const grid = document.createElement("div");
+        grid.className = "media-grid";
+
+        friend.items.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "card";
+
+          if (item.type === "video") {
+            const video = document.createElement("video");
+            video.controls = true;
+            video.preload = "metadata";
+            video.src = item.src;
+            card.appendChild(video);
+          } else {
+            const img = document.createElement("img");
+            img.src = item.src;
+            img.alt = item.caption;
+            img.loading = "lazy";
+            const imgIndex = galleryImages.length;
+            galleryImages.push({ src: item.src, caption: `${friend.heading} — ${item.caption}` });
+            img.addEventListener("click", () => openLightbox(imgIndex));
+            card.appendChild(img);
+          }
+
+          const body = document.createElement("div");
+          body.className = "card-body";
+          body.innerHTML = `<span class="card-tag">${item.tag}</span><p class="card-caption">${item.caption}</p>`;
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+
+        section.appendChild(header);
+        section.appendChild(grid);
+        sectionsEl.appendChild(section);
+      });
+    }
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+
+    function openLightbox(idx) {
+      currentIdx = idx;
+      const item = galleryImages[currentIdx];
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.caption;
+      lightboxCaption.textContent = item.caption;
+      lightbox.classList.add("open");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+    }
+
+    document.getElementById("closeLightbox").addEventListener("click", closeLightbox);
+    document.getElementById("prevImg").addEventListener("click", () => {
+      if (!galleryImages.length) return;
+      openLightbox((currentIdx - 1 + galleryImages.length) % galleryImages.length);
+    });
+    document.getElementById("nextImg").addEventListener("click", () => {
+      if (!galleryImages.length) return;
+      openLightbox((currentIdx + 1) % galleryImages.length);
+    });
+
+    lightbox.addEventListener("click", e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowRight") document.getElementById("prevImg").click();
+      if (e.key === "ArrowLeft") document.getElementById("nextImg").click();
+    });
+
+    renderFilters();
+    renderSections();
+  </script>
+</body>
+</html>
